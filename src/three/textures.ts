@@ -146,9 +146,11 @@ export function makeFoil(label: string, ink: string) {
   return { map, rough };
 }
 
-/* ───────────── Abstract surface prints ─────────────
- * Each half is a 4:1 canvas wrapped once around the hemisphere (u = longitude).
- * Shapes are drawn at x, x - W and x + W so the seam at u = 0 stays invisible.
+/* ───────────── Aura prints ─────────────
+ * Soft, out-of-focus colour fields with print grain, like a gradient-printed
+ * soft-touch carton. Each half is a 4:1 canvas wrapped once around the
+ * hemisphere (u = longitude); blooms are drawn at x - W, x and x + W so the
+ * seam at u = 0 never shows.
  */
 
 function seeded(seed: number) {
@@ -159,190 +161,137 @@ function seeded(seed: number) {
   };
 }
 
-function wrapDraw(W: number, draw: (dx: number) => void) {
-  draw(-W);
-  draw(0);
-  draw(W);
+interface Bloom {
+  x: number;
+  y: number;
+  rx: number;
+  ry: number;
+  colour: string;
+  alpha: number;
 }
 
-/** A wavy band around the sphere: integer cycles so it closes at the seam. */
-function wavePath(ctx: CanvasRenderingContext2D, W: number, y: number, amp: number, cycles: number, phase: number, amp2 = 0) {
-  ctx.beginPath();
-  for (let x = 0; x <= W; x += 4) {
-    const t = (x / W) * Math.PI * 2;
-    const yy = y + Math.sin(t * cycles + phase) * amp + Math.sin(t * (cycles * 2 + 1) + phase * 1.7) * amp2;
-    if (x === 0) ctx.moveTo(x, yy);
-    else ctx.lineTo(x, yy);
+function bloom(ctx: CanvasRenderingContext2D, W: number, b: Bloom) {
+  for (const dx of [-W, 0, W]) {
+    ctx.save();
+    ctx.translate(b.x + dx, b.y);
+    ctx.scale(b.rx / b.ry, 1);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, b.ry);
+    g.addColorStop(0, b.colour);
+    g.addColorStop(0.35, b.colour);
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.globalAlpha = b.alpha;
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(0, 0, b.ry, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
   }
 }
 
-function bean(ctx: CanvasRenderingContext2D, x: number, y: number, r: number, rot: number) {
+/** Fine print grain: a tiled noise layer, cheap to lay over a large canvas. */
+function grain(ctx: CanvasRenderingContext2D, W: number, H: number, amount: number, seed: number) {
+  const T = 256;
+  const [tile, tctx] = canvas(T, T);
+  const img = tctx.createImageData(T, T);
+  const rnd = seeded(seed);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const v = rnd() * 255;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = v;
+    img.data[i + 3] = 255;
+  }
+  tctx.putImageData(img, 0, 0);
   ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(rot);
-  ctx.beginPath();
-  ctx.ellipse(0, 0, r, r * 0.68, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.globalCompositeOperation = 'destination-out';
-  ctx.lineWidth = r * 0.16;
-  ctx.beginPath();
-  ctx.moveTo(-r * 0.8, 0);
-  ctx.bezierCurveTo(-r * 0.3, -r * 0.35, r * 0.3, r * 0.35, r * 0.8, 0);
-  ctx.stroke();
+  ctx.globalAlpha = amount;
+  ctx.globalCompositeOperation = 'overlay';
+  ctx.fillStyle = ctx.createPattern(tile, 'repeat')!;
+  ctx.fillRect(0, 0, W, H);
   ctx.restore();
 }
 
-function finish(c: HTMLCanvasElement, colour: boolean) {
+/** Soften everything once, like a lens pulled out of focus. */
+function soften(c: HTMLCanvasElement, px: number) {
+  const [out, octx] = canvas(c.width, c.height);
+  octx.filter = `blur(${px}px)`;
+  // Draw shifted copies so the blur also wraps across the seam.
+  for (const dx of [-c.width, 0, c.width]) octx.drawImage(c, dx, 0);
+  return out;
+}
+
+function finish(c: HTMLCanvasElement) {
   const t = new THREE.CanvasTexture(c);
-  t.colorSpace = colour ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+  t.colorSpace = THREE.SRGBColorSpace;
   t.wrapS = THREE.RepeatWrapping;
   t.anisotropy = 8;
   return t;
 }
 
 /**
- * Coffee half: espresso-brown with terraced contour lines (the Coorg hills, seen from above),
- * caramel hairlines, scattered bean marks and crema flecks. The front (u = 0.25) keeps a
- * calm patch so the embossed wordmark stays readable.
+ * Coffee half: deep espresso with out-of-focus blooms of caramel, amber and a
+ * low ember red, finished with grain. The wordmark is a blind emboss on top.
  */
 export function makeTopPrint() {
   const W = 2048;
   const H = 512;
-  const rnd = seeded(7);
   const [c, ctx] = canvas(W, H);
   // Canvas top = pole, bottom = equator.
   const g = ctx.createLinearGradient(0, 0, 0, H);
-  g.addColorStop(0, '#5E391F');
-  g.addColorStop(1, '#73482A');
+  g.addColorStop(0, '#2A160C');
+  g.addColorStop(0.55, '#4A2816');
+  g.addColorStop(1, '#5C341C');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
-  // Broad tonal terraces near the equator.
-  const terraces = ['#8C5B36', '#55321B', '#9A6840', '#5A341C'];
-  terraces.forEach((col, i) => {
-    ctx.fillStyle = col;
-    wavePath(ctx, W, H * (0.52 + i * 0.12), 22 + i * 4, 3 + i, i * 1.3, 8);
-    ctx.lineTo(W, H);
-    ctx.lineTo(0, H);
-    ctx.closePath();
-    ctx.globalAlpha = 0.8;
-    ctx.fill();
-  });
-  ctx.globalAlpha = 1;
-
-  // Contour hairlines.
-  ctx.lineCap = 'round';
-  for (let i = 0; i < 9; i++) {
-    const y = H * (0.3 + i * 0.075);
-    ctx.strokeStyle = i % 3 === 0 ? 'rgba(222,186,146,0.95)' : 'rgba(210,172,132,0.5)';
-    ctx.lineWidth = i % 3 === 0 ? 4.5 : 2.2;
-    wavePath(ctx, W, y, 10 + i * 2.2, 2 + (i % 4), i * 0.9, 5);
-    ctx.stroke();
-  }
-
-  // Bean marks and crema flecks.
-  for (let i = 0; i < 34; i++) {
-    const x = rnd() * W;
-    const y = H * (0.25 + rnd() * 0.72);
-    const r = 13 + rnd() * 16;
-    const rot = rnd() * Math.PI;
-    ctx.fillStyle = rnd() > 0.5 ? 'rgba(222,186,146,0.85)' : 'rgba(40,22,12,0.75)';
-    wrapDraw(W, (dx) => bean(ctx, x + dx, y, r, rot));
-  }
-  for (let i = 0; i < 420; i++) {
-    const x = rnd() * W;
-    const y = H * (0.15 + rnd() * 0.85);
-    ctx.fillStyle = `rgba(236,214,186,${0.12 + rnd() * 0.3})`;
-    ctx.beginPath();
-    ctx.arc(x, y, 1 + rnd() * 2.4, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  // Calm patch behind the wordmark (front of the dome), feathered.
-  const cx = W * 0.25;
-  const cy = H * 0.52;
-  const patch = ctx.createRadialGradient(cx, cy, 10, cx, cy, 250);
-  patch.addColorStop(0, 'rgba(107,66,38,1)');
-  patch.addColorStop(0.62, 'rgba(107,66,38,0.96)');
-  patch.addColorStop(1, 'rgba(107,66,38,0)');
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.scale(1, 0.62);
-  ctx.translate(-cx, -cy);
-  ctx.fillStyle = patch;
-  ctx.fillRect(cx - 260, cy - 260, 520, 520);
-  ctx.restore();
-  // A thin caramel ring frames the logo seat like a stamp.
-  ctx.strokeStyle = 'rgba(200,162,124,0.55)';
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.ellipse(cx, cy, 228, 140, 0, 0, Math.PI * 2);
-  ctx.stroke();
-  return finish(c, true);
+  const blooms: Bloom[] = [
+    // Front of the dome (u = 0.25 → x ≈ 512): a hot ember glow under the wordmark.
+    { x: 560, y: 430, rx: 380, ry: 230, colour: '#D9682A', alpha: 0.75 },
+    { x: 640, y: 490, rx: 220, ry: 130, colour: '#F4A050', alpha: 0.5 },
+    { x: 300, y: 260, rx: 380, ry: 220, colour: '#5E160E', alpha: 0.95 },
+    { x: 820, y: 250, rx: 300, ry: 200, colour: '#2A1209', alpha: 0.8 },
+    { x: 980, y: 300, rx: 380, ry: 260, colour: '#2A1209', alpha: 0.85 },
+    { x: 1250, y: 420, rx: 460, ry: 240, colour: '#B4482A', alpha: 0.7 },
+    { x: 1500, y: 200, rx: 360, ry: 220, colour: '#D88A50', alpha: 0.5 },
+    { x: 1840, y: 380, rx: 420, ry: 260, colour: '#8E2A18', alpha: 0.9 },
+    { x: 60, y: 460, rx: 300, ry: 200, colour: '#D8813C', alpha: 0.75 },
+    { x: 760, y: 90, rx: 520, ry: 150, colour: '#1F0E07', alpha: 0.85 },
+    { x: 1660, y: 70, rx: 520, ry: 150, colour: '#24110A', alpha: 0.85 },
+  ];
+  blooms.forEach((b) => bloom(ctx, W, b));
+  const soft = soften(c, 38);
+  const sctx = soft.getContext('2d')!;
+  grain(sctx, W, H, 0.22, 11);
+  return finish(soft);
 }
 
 /**
- * Flavour half: a greyscale print (the flavour colour tints it): swirling pour waves near
- * the band, terrazzo flecks below. White = full flavour colour, grey = shade.
+ * Flavour half: near-white field with light blooms and soft shade, so the
+ * flavour colour (material colour) reads through it as a rich, uneven aura.
  */
 export function makeBottomPrint() {
   const W = 2048;
   const H = 512;
-  const rnd = seeded(23);
   const [c, ctx] = canvas(W, H);
   // Canvas top = equator, bottom = foot.
-  ctx.fillStyle = 'rgb(228,228,228)';
+  const g = ctx.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, '#F4F2EE');
+  g.addColorStop(1, '#B9B5AE');
+  ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 
-  // Pour waves: alternating light and shaded ribbons.
-  const ribbons = [
-    { y: 0.16, a: 26, cyc: 2, fill: 'rgb(255,255,255)' },
-    { y: 0.3, a: 34, cyc: 3, fill: 'rgb(176,176,176)' },
-    { y: 0.46, a: 30, cyc: 2, fill: 'rgb(248,248,248)' },
-    { y: 0.62, a: 24, cyc: 4, fill: 'rgb(186,186,186)' },
+  const blooms: Bloom[] = [
+    // White blooms carry the full flavour colour; grey ones shade it; the coral
+    // bloom turns rusty on sage and peachy on cream, like a second ink.
+    { x: 520, y: 140, rx: 460, ry: 240, colour: '#FFFFFF', alpha: 1 },
+    { x: 700, y: 330, rx: 300, ry: 200, colour: '#FF8E6E', alpha: 0.75 },
+    { x: 1050, y: 230, rx: 420, ry: 260, colour: '#6E6A64', alpha: 0.75 },
+    { x: 1400, y: 120, rx: 500, ry: 230, colour: '#FFFFFF', alpha: 0.95 },
+    { x: 1700, y: 360, rx: 360, ry: 220, colour: '#FF9C7A', alpha: 0.6 },
+    { x: 1960, y: 200, rx: 360, ry: 240, colour: '#77726B', alpha: 0.7 },
+    { x: 180, y: 380, rx: 420, ry: 200, colour: '#8A847C', alpha: 0.6 },
+    { x: 260, y: 90, rx: 300, ry: 160, colour: '#FFF3E2', alpha: 0.9 },
   ];
-  ribbons.forEach((r, i) => {
-    ctx.fillStyle = r.fill;
-    wavePath(ctx, W, H * r.y, r.a, r.cyc, i * 1.9, 9);
-    const back = H * (r.y + 0.09);
-    for (let x = W; x >= 0; x -= 4) {
-      const t = (x / W) * Math.PI * 2;
-      ctx.lineTo(x, back + Math.sin(t * r.cyc + i * 1.9 + 0.8) * r.a * 0.8);
-    }
-    ctx.closePath();
-    ctx.fill();
-  });
-
-  // Hairline swirls.
-  ctx.lineCap = 'round';
-  for (let i = 0; i < 6; i++) {
-    ctx.strokeStyle = i % 2 ? 'rgba(255,255,255,1)' : 'rgba(110,110,110,0.7)';
-    ctx.lineWidth = i % 2 ? 3.6 : 2.2;
-    wavePath(ctx, W, H * (0.1 + i * 0.11), 18 + i * 3, 3 + (i % 3), i * 1.1, 6);
-    ctx.stroke();
-  }
-
-  // Terrazzo chips.
-  for (let i = 0; i < 150; i++) {
-    const x = rnd() * W;
-    const y = H * (0.35 + rnd() * 0.6);
-    const r = 3 + rnd() * 9;
-    const rot = rnd() * Math.PI;
-    const v = rnd() > 0.45 ? 255 : 130 + Math.round(rnd() * 30);
-    ctx.fillStyle = `rgb(${v},${v},${v})`;
-    wrapDraw(W, (dx) => {
-      ctx.save();
-      ctx.translate(x + dx, y);
-      ctx.rotate(rot);
-      ctx.beginPath();
-      ctx.moveTo(-r, -r * 0.3);
-      ctx.lineTo(r * 0.2, -r * 0.8);
-      ctx.lineTo(r, r * 0.1);
-      ctx.lineTo(-r * 0.1, r * 0.7);
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    });
-  }
-  return finish(c, true);
+  blooms.forEach((b) => bloom(ctx, W, b));
+  const soft = soften(c, 38);
+  const sctx = soft.getContext('2d')!;
+  grain(sctx, W, H, 0.18, 29);
+  return finish(soft);
 }
