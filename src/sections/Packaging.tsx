@@ -3,8 +3,10 @@ import { gsap, useGSAP, MQ, type MQConditions } from '../lib/gsap';
 import { deferSetup } from '../lib/deferred';
 import { BallGlyph } from '../components/BallGlyph';
 import { Wordmark } from '../components/Wordmark';
+import { BEST_BEFORE, PACKS, netQty, rupees } from '../lib/product';
+import { FLAVOURS } from '../lib/flavours';
 
-const BALLS = ['#C9D3A0', '#B9763A', '#E8954A', '#EAD9B0', '#5A3A2A', '#B9763A'];
+const BALLS = [...FLAVOURS.map((f) => f.colour), FLAVOURS[2].colour];
 
 const LABELS = [
   { cls: 'lid', title: 'Lid', text: 'Kraft board, tuck-in flap' },
@@ -141,19 +143,19 @@ export function Packaging() {
             <dl className="carton__legal">
               <div>
                 <dt>Net qty</dt>
-                <dd>[NET QTY]</dd>
+                <dd>{netQty(PACKS[0].count)}</dd>
               </div>
               <div>
                 <dt>MRP (incl. of all taxes)</dt>
-                <dd>₹[PRICE]</dd>
+                <dd>{rupees(PACKS[0].price)}</dd>
               </div>
               <div>
                 <dt>FSSAI Lic. No.</dt>
-                <dd>[FSSAI LIC NO.]</dd>
+                <dd>To be issued</dd>
               </div>
               <div className="carton__bb">
                 <dt>Best before</dt>
-                <dd>DD / MM / YYYY</dd>
+                <dd>{BEST_BEFORE}</dd>
               </div>
             </dl>
           </div>
@@ -168,7 +170,7 @@ export function Packaging() {
             <Wordmark className="wordmark--sleeve" />
             <p className="carton__sleeve-tag">Put two and two together.</p>
             <p className="carton__sleeve-flavour">
-              <span>Flavour</span> Jaggery Caramel
+              <span>Flavour</span> Salted Caramel
             </p>
             <p className="carton__sleeve-gi">Made with GI-tagged Coorg Arabica</p>
           </div>

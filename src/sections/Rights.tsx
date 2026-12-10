@@ -48,8 +48,6 @@ const CARDS = [
   },
 ];
 
-const EGG = 'M100 18C142 18 168 84 168 132C168 178 138 206 100 206C62 206 32 178 32 132C32 84 58 18 100 18Z';
-const BALL = 'M100 28C148 28 186 66 186 114C186 162 148 200 100 200C52 200 14 162 14 114C14 66 52 28 100 28Z';
 
 export function Rights() {
   const root = useRef<HTMLElement>(null);
@@ -62,11 +60,7 @@ export function Rights() {
         const c = ctx.conditions as MQConditions;
         const labels = gsap.utils.toArray<HTMLElement>('.right-card__label');
 
-        if (c.reduceMotion) {
-          gsap.set('.egg-outline', { morphSVG: BALL });
-          gsap.set('.egg-ball', { autoAlpha: 1 });
-          return;
-        }
+        if (c.reduceMotion) return;
 
         gsap.set('.right-card', { autoAlpha: 0, y: 50 });
         ScrollTrigger.batch('.right-card', {
@@ -86,17 +80,6 @@ export function Rights() {
         });
         labels.forEach((l) => (l.textContent = l.dataset.text!.replace(/[A-Z]/g, '·')));
 
-        gsap
-          .timeline({
-            defaults: { ease: 'power2.inOut' },
-            scrollTrigger: { trigger: '.egg', start: 'top 70%', end: 'center 40%', scrub: 0.6 },
-          })
-          .from('.egg-copy > *', { autoAlpha: 0, y: 24, stagger: 0.1, duration: 0.5 })
-          .to('.egg-cross', { autoAlpha: 1, duration: 0.3 }, 0.3)
-          .to('.egg-cross', { autoAlpha: 0, duration: 0.2 }, 0.75)
-          .to('.egg-outline', { morphSVG: { shape: BALL, type: 'rotational' }, duration: 1 }, 0.8)
-          .to('.egg-ball', { autoAlpha: 1, duration: 0.4 }, 1.5)
-          .from('.egg-band', { scaleX: 0, transformOrigin: '50% 50%', duration: 0.4 }, 1.6);
       });
       return () => mm.revert();
     }),
@@ -133,41 +116,6 @@ export function Rights() {
         ))}
       </ul>
 
-      <div className="egg">
-        <div className="egg-art">
-          <svg viewBox="0 0 200 224" role="img" aria-label="An egg outline morphing into the Flipside ball">
-            <defs>
-              <clipPath id="egg-clip">
-                <path d={BALL} />
-              </clipPath>
-            </defs>
-            <g className="egg-ball" clipPath="url(#egg-clip)">
-              <rect x="0" y="0" width="200" height="114" fill="#6B4226" />
-              <rect x="0" y="114" width="200" height="110" fill="#8A9A74" />
-              <rect className="egg-band" x="0" y="106" width="200" height="16" fill="#4F5D3F" />
-            </g>
-            <path className="egg-outline" d={EGG} fill="none" stroke="#23130C" strokeWidth="1.75" />
-            <g className="egg-cross" stroke="#B9763A" strokeWidth="3" strokeLinecap="round">
-              <path d="M60 70 140 170" />
-              <path d="M140 70 60 170" />
-            </g>
-          </svg>
-        </div>
-        <div className="egg-copy">
-          <p className="eyebrow">Why a ball, not an egg?</p>
-          <h3 className="display display--sm">
-            Because the egg is <em className="accent">taken</em>.
-          </h3>
-          <p>
-            An egg that splits open with a treat inside is strongly associated with Kinder Joy. Borrowing a shape
-            the public already links to another brand invites confusion, and with it a passing-off claim.
-          </p>
-          <p>
-            So we started from scratch: a full sphere, an equator twist band, a flat foot and a brown-and-sage split.
-            A shape that is new, ours, and registrable as a design.
-          </p>
-        </div>
-      </div>
     </section>
   );
 }

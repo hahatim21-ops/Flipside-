@@ -2,7 +2,7 @@
 
 A one-page site for **Flipside**, a concept coffee brand from Coorg (Kodagu), Karnataka. One palm-sized ball twists open into two sealed halves. The top half holds Coorg Arabica concentrate and the bottom half a flavour shot.
 
-> A concept brand created for a university assignment on property rights. Bracketed fields on the pack (`[NET QTY]`, `₹[PRICE]`, `[FSSAI LIC NO.]`) are deliberate placeholders.
+> A concept brand created for a university assignment on property rights. The FSSAI licence number on the pack reads "To be issued": a real number is never invented.
 
 ## Run it
 
@@ -52,7 +52,8 @@ Reduced motion is honoured automatically. With `prefers-reduced-motion: reduce` 
 | 7 | Make one, the game (`Game.tsx`) | gsap-plugins, gsap-timeline, gsap-utils | Draggable halves with `hitTest`, a pour-and-fill timeline, `gsap.utils.random` bean confetti, keyboard path |
 | 8 | Coorg (`Coorg.tsx`) | gsap-scrolltrigger, gsap-plugins | `data-speed` parallax hills (ScrollSmoother effects), mist loops, DrawSVGPlugin map of Karnataka, pin drop on Kodagu, GI badge stamped in with CustomEase `stamp` |
 | 9 | Packaging (`Packaging.tsx`) | gsap-scrolltrigger, gsap-timeline | Pinned scrub. The carton slides in, the sleeve comes off, the lid lifts, six balls rise, then an exploded view with DrawSVG leader lines and labels |
-| 10 | Property rights (`Rights.tsx`) | gsap-scrolltrigger, gsap-plugins | `ScrollTrigger.batch` card reveals, ScrambleTextPlugin labels, MorphSVGPlugin egg → ball for the Kinder Joy trade-dress comparison |
+| 10 | Property rights (`Rights.tsx`) | gsap-scrolltrigger, gsap-plugins | `ScrollTrigger.batch` card reveals, ScrambleTextPlugin labels |
+| 10b | How we compare (`Compare.tsx`) | gsap-scrolltrigger, gsap-core | `ScrollTrigger.batch` table rows, staggered `scaleX` price-per-glass bars |
 | 11 | Shop (`Shop.tsx`) | gsap-timeline, gsap-react | Arc flight of the ball to the bag, count bump, `contextSafe` click handlers. Demo only, no checkout |
 | 12 | Footer (`Footer.tsx`) | gsap-plugins, gsap-utils | Observer-driven marquee whose speed and direction follow scroll velocity, `gsap.utils.clamp` |
 | — | Global (`App.tsx`, `Cursor.tsx`, `lib/`) | gsap-scrolltrigger, gsap-plugins, gsap-core, gsap-performance, gsap-react | ScrollSmoother with `data-speed`, a background colour director from per-section ScrollTriggers, custom cursor (`quickTo`) that reads "drag" over Draggables, `gsap.matchMedia()` for desktop, tablet, phone and reduced motion, a single debounced refresh after fonts and 3D load |
@@ -62,6 +63,15 @@ Skill notes:
 - **gsap-performance** shapes the whole site: transforms and opacity only, `quickTo` for pointer followers, deferred setup, an on-demand WebGL frame loop, and one debounced refresh.
 - **gsap-frameworks** was not needed (React only).
 - The **frontend-design** skill named in the brief was not installed, so the design system in `src/styles.css` was written by hand to the brief's palette and type spec.
+
+## Product and pricing
+
+All product facts live in `src/lib/product.ts`, so the pack, the shop and the comparison table always agree.
+
+- Each ball holds 30 ml Coorg Arabica concentrate and 15 ml flavour shot (45 ml), which makes one 200 ml glass.
+- Flavours: French Vanilla, Hazelnut, Salted Caramel, Mocha and Irish Cream (alcohol-free).
+- Packs: a carton of 6 for ₹349 (₹58 a glass), a twin pack of 12 for ₹649 and an office box of 24 for ₹1,199. Shelf life is 9 months from packing.
+- Positioning: the comparison section sets these prices against Blue Tokai Drop concentrate (5 × 20 ml, ₹250), Sleepy Owl cold-brew bags (3 bags, ₹300), Rage Coffee flavoured instant (50 g, ₹349), Nescafé ready-to-drink (180 ml, ₹45) and a typical metro café cold coffee (₹250–350). Competitor figures are indicative retail MRPs from brand sites and grocery apps (BigBasket, Zepto, Flipkart), checked December 2026.
 
 ## Performance notes
 

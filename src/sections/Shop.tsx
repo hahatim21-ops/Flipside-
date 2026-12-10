@@ -5,16 +5,14 @@ import { FLAVOURS } from '../lib/flavours';
 import { BallGlyph } from '../components/BallGlyph';
 import { MagneticButton } from '../components/Magnetic';
 import { IconBag } from '../components/Icons';
+import { PACKS, netQty, perGlass, rupees, type PackId } from '../lib/product';
 
-const PACKS = [
-  { id: 'six', label: 'Carton of 6', count: 6 },
-  { id: 'twelve', label: 'Twin pack of 12', count: 12 },
-];
 
 export function Shop({ bagRef, onAdded }: { bagRef: RefObject<HTMLButtonElement | null>; onAdded: (n: number) => void }) {
   const root = useRef<HTMLElement>(null);
   const [flavour, setFlavour] = useState(1);
-  const [pack, setPack] = useState(PACKS[0].id);
+  const [pack, setPack] = useState<PackId>(PACKS[0].id);
+  const current = PACKS.find((p) => p.id === pack)!;
   const [status, setStatus] = useState('');
   const fly = useRef<() => void>(() => {});
   const f = FLAVOURS[flavour];
@@ -51,7 +49,7 @@ export function Shop({ bagRef, onAdded }: { bagRef: RefObject<HTMLButtonElement 
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const { pack, f } = pick.current;
         const count = bag.querySelector('.bag-button__count');
-        const n = PACKS.find((p) => p.id === pack)!.count / 6;
+        const n = 1; // one box per add
 
         gsap
           .timeline({
@@ -91,7 +89,7 @@ export function Shop({ bagRef, onAdded }: { bagRef: RefObject<HTMLButtonElement 
           fly.current();
         }}
       >
-        <p className="eyebrow">09 · Shop</p>
+        <p className="eyebrow">10 · Shop</p>
         <h2 className="display display--md" id="shop-title">
           Bring home <em className="accent">a</em> box.
         </h2>
@@ -114,15 +112,19 @@ export function Shop({ bagRef, onAdded }: { bagRef: RefObject<HTMLButtonElement 
           {PACKS.map((p) => (
             <label className="chip" key={p.id}>
               <input type="radio" name="shop-pack" checked={pack === p.id} onChange={() => setPack(p.id)} />
-              <span>{p.label}</span>
+              <span>
+                {p.label} <small>{rupees(p.price)}</small>
+              </span>
             </label>
           ))}
         </fieldset>
 
         <div className="shop__price">
           <p>
-            <span className="shop__mrp">₹[PRICE]</span>
-            <span className="shop__small">MRP, inclusive of all taxes · Net qty [NET QTY]</span>
+            <span className="shop__mrp">{rupees(current.price)}</span>
+            <span className="shop__small">
+              MRP, inclusive of all taxes · Net qty {netQty(current.count)} · {rupees(perGlass(current))} a glass
+            </span>
           </p>
         </div>
 

@@ -13,6 +13,7 @@ import { Game } from './sections/Game';
 import { Coorg } from './sections/Coorg';
 import { Packaging } from './sections/Packaging';
 import { Rights } from './sections/Rights';
+import { Compare } from './sections/Compare';
 import { Shop } from './sections/Shop';
 import { Footer } from './sections/Footer';
 
@@ -122,6 +123,7 @@ export default function App() {
             <Coorg />
             <Packaging />
             <Rights />
+            <Compare />
             <Shop bagRef={bagRef} onAdded={(n) => setBagCount((c) => c + n)} />
           </main>
           <Footer />

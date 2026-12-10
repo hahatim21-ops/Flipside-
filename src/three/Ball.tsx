@@ -3,7 +3,7 @@ import { useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows } from '@react-three/drei';
 import * as THREE from 'three';
 import { ballRef, resolveBall } from '../lib/ballState';
-import { makeEmbossNormal, makeFlatNormal, makeFoil, makeKnurlNormal } from './textures';
+import { makeBottomPrint, makeEmbossNormal, makeFlatNormal, makeFoil, makeKnurlNormal, makeTopPrint } from './textures';
 
 const TAU = Math.PI * 2;
 const BAND_R = 1.022;
@@ -69,7 +69,8 @@ export function Ball({ lite, soft = false }: { lite: boolean; soft?: boolean }) 
   const mat = useMemo(() => {
     const knurl = makeKnurlNormal();
     const brown = pbr(soft, {
-      color: '#6B4226',
+      color: '#FFFFFF',
+      map: makeTopPrint(),
       roughness: 0.55,
       clearcoat: 0.2,
       clearcoatRoughness: 0.55,
@@ -82,6 +83,7 @@ export function Ball({ lite, soft = false }: { lite: boolean; soft?: boolean }) 
     });
     const sage = pbr(soft, {
       color: '#8A9A74',
+      map: makeBottomPrint(),
       roughness: 0.62,
       clearcoat: 0.15,
       clearcoatRoughness: 0.6,
@@ -125,7 +127,7 @@ export function Ball({ lite, soft = false }: { lite: boolean; soft?: boolean }) 
       specularIntensity: 1,
     });
     const flavour = pbr(soft, {
-      color: '#C9D3A0',
+      color: '#EBD9A8',
       roughness: 0.14,
       clearcoat: 1,
       clearcoatRoughness: 0.08,

@@ -134,6 +134,7 @@ export default function Stage({ lite: liteLayout }: { lite: boolean }) {
   return (
     <Canvas
       className="stage__canvas"
+      style={{ pointerEvents: 'none' }}
       frameloop={ready ? 'demand' : 'never'}
       dpr={lite ? [1, 1.5] : [1, 2]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}

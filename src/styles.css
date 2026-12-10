@@ -135,7 +135,9 @@ a {
   width: 100% !important;
   height: 100% !important;
 }
-.stage__canvas canvas {
+/* R3F sets pointer-events: auto inline on its wrappers; the ball is decoration and must never eat clicks. */
+.stage__canvas,
+.stage__canvas * {
   pointer-events: none !important;
 }
 .site-header {
@@ -1626,33 +1628,106 @@ footer {
   font-weight: 600;
   color: var(--sage-700) !important;
 }
-.egg {
-  margin-top: 6rem;
-  display: grid;
-  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
-  gap: 4rem;
-  align-items: center;
+/* ───────────────────────── 09 · Compare ───────────────────────── */
+.compare {
+  padding: 8rem var(--gutter) 4rem;
 }
-.egg-art svg {
-  width: min(100%, 22rem);
-  margin-inline: auto;
-  height: auto;
+.compare__head {
+  max-width: 44rem;
+  margin-bottom: 3.5rem;
 }
-.egg-ball,
-.egg-cross {
-  opacity: 0;
-  visibility: hidden;
-}
-.egg-copy h3 {
+.compare__head h2 {
   margin-bottom: 1.2rem;
 }
-.egg-copy p:not(.eyebrow) {
+.compare__head p:not(.eyebrow) {
   font-size: 1.08rem;
   color: var(--brown-700);
-  max-width: 36rem;
 }
-.egg-copy p + p {
-  margin-top: 1rem;
+.compare__bars {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 52rem;
+  margin-bottom: 3.5rem;
+}
+.compare__bar {
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1fr) 4.5rem;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.95rem;
+}
+.compare__track {
+  height: 0.9rem;
+  border-radius: 99px;
+  background: rgba(35, 19, 12, 0.07);
+  overflow: hidden;
+}
+.compare__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--brown-300);
+  will-change: transform;
+}
+.compare__bar.is-ours .compare__fill {
+  background: linear-gradient(90deg, var(--brown-500) 50%, var(--sage-500) 50%);
+}
+.compare__bar.is-ours {
+  font-weight: 700;
+}
+.compare__bar-val {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.compare__table-wrap {
+  overflow-x: auto;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: var(--shadow-soft);
+}
+.compare__table {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.compare__table th,
+.compare__table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid rgba(35, 19, 12, 0.08);
+}
+.compare__table thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brown-500);
+}
+.compare__table tbody th {
+  font-family: var(--display);
+  font-weight: 800;
+}
+.compare__table small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--brown-500);
+}
+.compare__row.is-ours {
+  background: rgba(138, 154, 116, 0.18);
+}
+.compare__note {
+  margin-top: 1.2rem;
+  font-size: 0.8rem;
+  color: var(--brown-500);
+  max-width: 52rem;
+}
+@media (max-width: 699.98px) {
+  .compare__bar {
+    grid-template-columns: 7rem minmax(0, 1fr) 3.5rem;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+  }
 }
 
 /* ───────────────────────── 10 · Shop ───────────────────────── */
@@ -1984,7 +2059,6 @@ footer {
   .rights__grid {
     grid-template-columns: 1fr;
   }
-  .egg,
   .shop {
     grid-template-columns: 1fr;
     gap: 2rem;

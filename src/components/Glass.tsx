@@ -24,7 +24,7 @@ function Liquid({ name, level, fill }: { name: string; level: number; fill: stri
 export function Glass({
   layers,
   ice = false,
-  flavour = '#C9D3A0',
+  flavour = '#EBD9A8',
   base = '#F7F1E6',
   className = '',
   label,

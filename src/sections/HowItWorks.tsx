@@ -155,7 +155,7 @@ export function HowItWorks() {
                     ? 'A glass of cold milk with ice'
                     : i === 1
                       ? 'Coffee concentrate layered over milk'
-                      : 'A layered jaggery caramel latte with a swirl of flavour'
+                      : 'A layered salted caramel latte with a swirl of flavour'
                 }
               />
             </div>

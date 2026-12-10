@@ -10,7 +10,7 @@ function Run() {
       {[0, 1, 2].map((i) => (
         <span className="marquee__item" key={i}>
           Put two <em className="accent">and</em> two together.
-          <BallGlyph size={56} bottom={['#C9D3A0', '#E8954A', '#B9763A'][i]} />
+          <BallGlyph size={56} bottom={['#EBD9A8', '#A0663C', '#D29545'][i]} />
         </span>
       ))}
     </>
@@ -91,8 +91,8 @@ export function Footer() {
         <div className="footer__note">
           <p className="footer__assign">A concept brand created for a university assignment on property rights.</p>
           <p>
-            Coorg Arabica Coffee is a registered Geographical Indication of India. Kinder Joy is a trade mark of
-            its owner and is mentioned only for comparison. Flipside has no affiliation with either.
+            Coorg Arabica Coffee is a registered Geographical Indication of India. Other brand names on this page
+            are trade marks of their owners, mentioned only for comparison. Flipside has no affiliation with them.
           </p>
         </div>
       </div>

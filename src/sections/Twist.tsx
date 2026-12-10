@@ -100,7 +100,7 @@ export function Twist() {
         <span className="swatch swatch--sage" aria-hidden="true" />
         <div>
           <h3>Bottom half · the flavour</h3>
-          <p>A flavour shot: cardamom, jaggery caramel, Coorg orange, vanilla bean or cocoa nib.</p>
+          <p>A flavour shot: French vanilla, hazelnut, salted caramel, mocha or Irish cream.</p>
         </div>
       </div>
       <div className="twist__bar" aria-hidden="true">

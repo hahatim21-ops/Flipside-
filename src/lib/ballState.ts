@@ -81,7 +81,7 @@ export const ballRef: { current: BallState } = {
     band: 0,
     foil: 0,
     bottom: hexToRgb(SAGE_500),
-    liquid: hexToRgb('#C9D3A0'),
+    liquid: hexToRgb('#EBD9A8'),
   },
 };
 
