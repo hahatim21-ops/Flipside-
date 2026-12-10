@@ -64,13 +64,17 @@ Skill notes:
 - **gsap-frameworks** was not needed (React only).
 - The **frontend-design** skill named in the brief was not installed, so the design system in `src/styles.css` was written by hand to the brief's palette and type spec.
 
+## Theme
+
+The site uses a dark theme: every section sets a dark `data-bg` and `data-tone="dark"`, text is cream (`--cream`, `--ink-2`), and the kraft carton keeps its printed brown ink.
+
 ## Product and pricing
 
 All product facts live in `src/lib/product.ts`, so the pack, the shop and the comparison table always agree.
 
 - Each ball holds 30 ml Coorg Arabica concentrate and 15 ml flavour shot (45 ml), which makes one 200 ml glass.
 - Flavours: French Vanilla, Hazelnut, Salted Caramel, Mocha and Irish Cream (alcohol-free).
-- Packs: a carton of 6 for ₹349 (₹58 a glass), a twin pack of 12 for ₹649 and an office box of 24 for ₹1,199. Shelf life is 9 months from packing.
+- Packs: a single ball for ₹150, a carton of 6 for ₹799 (₹133 a glass), a twin pack of 12 for ₹1,549 and an office box of 24 for ₹2,999. Shelf life is 9 months from packing.
 - Positioning: the comparison section sets these prices against Blue Tokai Drop concentrate (5 × 20 ml, ₹250), Sleepy Owl cold-brew bags (3 bags, ₹300), Rage Coffee flavoured instant (50 g, ₹349), Nescafé ready-to-drink (180 ml, ₹45) and a typical metro café cold coffee (₹250–350). Competitor figures are indicative retail MRPs from brand sites and grocery apps (BigBasket, Zepto, Flipkart), checked December 2026.
 
 ## Performance notes

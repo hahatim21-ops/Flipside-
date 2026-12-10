@@ -50,9 +50,9 @@ export function Glass({
           <stop offset="1" stopColor="#fff" stopOpacity="0.3" />
         </linearGradient>
       </defs>
-      <ellipse cx="110" cy="284" rx="66" ry="7" fill="#23130C" opacity="0.12" />
+      <ellipse cx="110" cy="284" rx="66" ry="7" fill="#000000" opacity="0.35" />
       <g clipPath={`url(#${id}-in)`}>
-        <rect x="0" y="0" width="220" height="300" fill="#ffffff" opacity="0.35" />
+        <rect x="0" y="0" width="220" height="300" fill="#ffffff" opacity="0.07" />
         {layers.includes('flavour') && <Liquid name="flavour" level={LEVEL.flavour} fill={flavour} />}
         {layers.includes('coffee') && <Liquid name="coffee" level={LEVEL.coffee} fill="#5A331E" />}
         {layers.includes('milk') && <Liquid name="milk" level={LEVEL.milk} fill={base} />}
@@ -79,7 +79,7 @@ export function Glass({
       <path
         d="M44 40H176L164 262Q162 276 148 276H72Q58 276 56 262Z"
         fill="none"
-        stroke="#3B2418"
+        stroke="#E8DCC8"
         strokeWidth="1.75"
         strokeLinejoin="round"
       />

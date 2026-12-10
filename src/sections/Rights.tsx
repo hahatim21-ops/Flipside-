@@ -87,7 +87,7 @@ export function Rights() {
   );
 
   return (
-    <section id="rights" className="rights" ref={root} data-bg="#F2F4EC" aria-labelledby="rights-title">
+    <section id="rights" className="rights" ref={root} data-bg="#17110D" data-tone="dark" aria-labelledby="rights-title">
       <div className="rights__head">
         <p className="eyebrow">08 · Property rights</p>
         <h2 className="display display--md" id="rights-title">

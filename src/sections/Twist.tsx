@@ -72,7 +72,7 @@ export function Twist() {
   );
 
   return (
-    <section id="twist" className="twist" ref={root} data-bg="#F3E9D8" aria-labelledby="twist-title">
+    <section id="twist" className="twist" ref={root} data-bg="#1E140E" data-tone="dark" aria-labelledby="twist-title">
       <div className="twist__head">
         <p className="eyebrow">01 · The twist</p>
         <h2 className="display display--md" id="twist-title">

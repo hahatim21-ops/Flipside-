@@ -11,7 +11,7 @@ import { PACKS, netQty, perGlass, rupees, type PackId } from '../lib/product';
 export function Shop({ bagRef, onAdded }: { bagRef: RefObject<HTMLButtonElement | null>; onAdded: (n: number) => void }) {
   const root = useRef<HTMLElement>(null);
   const [flavour, setFlavour] = useState(1);
-  const [pack, setPack] = useState<PackId>(PACKS[0].id);
+  const [pack, setPack] = useState<PackId>('six');
   const current = PACKS.find((p) => p.id === pack)!;
   const [status, setStatus] = useState('');
   const fly = useRef<() => void>(() => {});
@@ -72,9 +72,9 @@ export function Shop({ bagRef, onAdded }: { bagRef: RefObject<HTMLButtonElement 
   );
 
   return (
-    <section id="shop" className="shop" ref={root} data-bg="#F3E9D8" aria-labelledby="shop-title">
+    <section id="shop" className="shop" ref={root} data-bg="#18110C" data-tone="dark" aria-labelledby="shop-title">
       <div className="shop__visual">
-        <div className="shop__plate" style={{ background: f.tint }}>
+        <div className="shop__plate" style={{ background: `radial-gradient(circle at 50% 42%, ${f.colour}55, ${f.deep} 72%)` }}>
           <BallGlyph size={220} bottom={f.colour} title={`${f.name} ball`} />
         </div>
         <div className="shop__mini" aria-hidden="true">

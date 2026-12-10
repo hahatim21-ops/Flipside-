@@ -73,8 +73,8 @@ export function Flavours() {
           });
         }
         tintBall(f.colour);
-        root.current!.dataset.bg = f.tint;
-        if (inView && bgLayer) gsap.to(bgLayer, { backgroundColor: f.tint, duration: 0.9, ease: 'power2.inOut', overwrite: 'auto' });
+        root.current!.dataset.bg = f.deep;
+        if (inView && bgLayer) gsap.to(bgLayer, { backgroundColor: f.deep, duration: 0.9, ease: 'power2.inOut', overwrite: 'auto' });
       });
       chooseRef.current = choose;
 
@@ -156,7 +156,7 @@ export function Flavours() {
   const f = FLAVOURS[active];
 
   return (
-    <section id="flavours" className="flavours" ref={root} data-bg={FLAVOURS[0].tint} aria-labelledby="flavours-title">
+    <section id="flavours" className="flavours" ref={root} data-bg={FLAVOURS[0].deep} data-tone="dark" aria-labelledby="flavours-title">
       <div className="flavours__inner">
         <div className="flavours__slot" aria-hidden="true" />
         <div className="flavours__info">

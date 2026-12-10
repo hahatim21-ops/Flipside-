@@ -53,7 +53,7 @@ export function Footer() {
   );
 
   return (
-    <footer className="footer" ref={root} data-bg="#F3E9D8" data-tone="dark">
+    <footer className="footer" ref={root} data-bg="#24301B" data-tone="dark">
       <div className="marquee" aria-hidden="true">
         <div className="marquee__track">
           <Run />

@@ -63,7 +63,7 @@ export function Coorg() {
   );
 
   return (
-    <section id="coorg" className="coorg" ref={root} data-bg="#E9EDE0" aria-labelledby="coorg-title">
+    <section id="coorg" className="coorg" ref={root} data-bg="#111811" data-tone="dark" aria-labelledby="coorg-title">
       <div className="coorg__grid">
         <div className="coorg__copy">
           <p className="eyebrow">06 · From Coorg</p>
@@ -83,7 +83,7 @@ export function Coorg() {
         <figure className="coorg__map">
           <svg viewBox="0 0 320 400" role="img" aria-labelledby="map-title">
             <title id="map-title">Simplified outline of Karnataka with a pin on Kodagu district</title>
-            <path className="map-outline" d={KARNATAKA} fill="none" stroke="#24301B" strokeWidth="1.75" strokeLinejoin="round" />
+            <path className="map-outline" d={KARNATAKA} fill="none" stroke="#B7C4A4" strokeWidth="1.75" strokeLinejoin="round" />
             <path className="map-district" d={KODAGU} fill="#8A9A74" stroke="#4F5D3F" strokeWidth="1.75" />
             <circle className="map-ripple" cx={MADIKERI.x} cy={MADIKERI.y} r="10" fill="none" stroke="#6B4226" strokeWidth="1.75" />
             <circle className="map-ripple" cx={MADIKERI.x} cy={MADIKERI.y} r="10" fill="none" stroke="#6B4226" strokeWidth="1.75" />
@@ -97,7 +97,7 @@ export function Coorg() {
               <circle cx={MADIKERI.x} cy={MADIKERI.y - 25} r="5" fill="#F3E9D8" />
             </g>
             <g className="map-label">
-              <path d={`M${MADIKERI.x + 18} ${MADIKERI.y - 26}h40`} stroke="#24301B" strokeWidth="1.75" />
+              <path d={`M${MADIKERI.x + 18} ${MADIKERI.y - 26}h40`} stroke="#B7C4A4" strokeWidth="1.75" />
               <text x={MADIKERI.x + 62} y={MADIKERI.y - 30} className="map-text">
                 Kodagu
               </text>
@@ -138,28 +138,28 @@ export function Coorg() {
 
       <div className="coorg__land" aria-hidden="true">
         <svg className="hill hill--1" data-speed="0.82" viewBox="0 0 1440 600" preserveAspectRatio="none">
-          <path d="M0 330C120 280 220 250 340 270C460 290 540 220 680 210C820 200 900 260 1020 250C1140 240 1260 190 1440 220V600H0Z" fill="#C9D3B6" />
+          <path d="M0 330C120 280 220 250 340 270C460 290 540 220 680 210C820 200 900 260 1020 250C1140 240 1260 190 1440 220V600H0Z" fill="#2B3624" />
         </svg>
         <div className="mist mist--1" />
         <svg className="hill hill--2" data-speed="0.9" viewBox="0 0 1440 600" preserveAspectRatio="none">
-          <path d="M0 390C140 350 260 320 380 345C520 375 600 300 760 300C900 300 980 360 1120 350C1260 340 1340 300 1440 310V600H0Z" fill="#A4B38E" />
+          <path d="M0 390C140 350 260 320 380 345C520 375 600 300 760 300C900 300 980 360 1120 350C1260 340 1340 300 1440 310V600H0Z" fill="#222C1C" />
           {[180, 300, 720, 820, 1180, 1300].map((x, i) => (
             <g key={x} transform={`translate(${x} ${i % 2 ? 300 : 318})`}>
-              <path d="M0 40V-30" stroke="#6E7D5C" strokeWidth="3" />
-              <ellipse cx="0" cy="-48" rx="14" ry="34" fill="#7D8C68" />
+              <path d="M0 40V-30" stroke="#3A4730" strokeWidth="3" />
+              <ellipse cx="0" cy="-48" rx="14" ry="34" fill="#2E3A26" />
             </g>
           ))}
         </svg>
         <div className="mist mist--2" />
         <svg className="hill hill--3" data-speed="0.97" viewBox="0 0 1440 600" preserveAspectRatio="none">
-          <path d="M0 450C160 410 300 400 440 425C580 450 700 390 860 395C1020 400 1100 450 1260 440C1340 435 1400 420 1440 425V600H0Z" fill="#6E7F59" />
+          <path d="M0 450C160 410 300 400 440 425C580 450 700 390 860 395C1020 400 1100 450 1260 440C1340 435 1400 420 1440 425V600H0Z" fill="#19221A" />
           {Array.from({ length: 34 }, (_, i) => (
-            <circle key={i} cx={30 + i * 42} cy={448 + Math.sin(i * 0.9) * 14} r="13" fill="#5C6C48" />
+            <circle key={i} cx={30 + i * 42} cy={448 + Math.sin(i * 0.9) * 14} r="13" fill="#1F2A1C" />
           ))}
         </svg>
         <div className="mist mist--3" />
         <svg className="hill hill--4" data-speed="1.04" viewBox="0 0 1440 600" preserveAspectRatio="none">
-          <path d="M0 520C200 480 360 470 520 495C700 520 820 470 1000 475C1180 480 1300 510 1440 500V600H0Z" fill="#24301B" />
+          <path d="M0 520C200 480 360 470 520 495C700 520 820 470 1000 475C1180 480 1300 510 1440 500V600H0Z" fill="#0C110A" />
         </svg>
       </div>
     </section>

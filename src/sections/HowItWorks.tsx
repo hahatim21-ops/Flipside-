@@ -106,7 +106,7 @@ export function HowItWorks() {
   );
 
   return (
-    <section id="how" className="how" ref={root} data-bg="#E3E9D8" aria-labelledby="how-title">
+    <section id="how" className="how" ref={root} data-bg="#151B12" data-tone="dark" aria-labelledby="how-title">
       <div className="how__head">
         <p className="eyebrow">03 · How it works</p>
         <h2 className="display display--md" id="how-title">

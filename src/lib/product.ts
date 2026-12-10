@@ -8,15 +8,19 @@ export const BALL_SPEC = {
 export const BALL_ML = BALL_SPEC.coffeeMl + BALL_SPEC.flavourMl;
 
 export const PACKS = [
-  { id: 'six', label: 'Carton of 6', count: 6, price: 349 },
-  { id: 'twelve', label: 'Twin pack of 12', count: 12, price: 649 },
-  { id: 'twentyfour', label: 'Office box of 24', count: 24, price: 1199 },
+  { id: 'single', label: 'Single ball', count: 1, price: 150 },
+  { id: 'six', label: 'Carton of 6', count: 6, price: 799 },
+  { id: 'twelve', label: 'Twin pack of 12', count: 12, price: 1549 },
+  { id: 'twentyfour', label: 'Office box of 24', count: 24, price: 2999 },
 ] as const;
+
+/** The retail carton shown on the pack artwork. */
+export const CARTON = PACKS.find((p) => p.id === 'six')!;
 
 export type PackId = (typeof PACKS)[number]['id'];
 
 export const rupees = (n: number) => '₹' + n.toLocaleString('en-IN');
-export const netQty = (count: number) => `${count * BALL_ML} ml (${count} × ${BALL_ML} ml)`;
+export const netQty = (count: number) => (count === 1 ? `${BALL_ML} ml` : `${count * BALL_ML} ml (${count} × ${BALL_ML} ml)`);
 export const perGlass = (p: { price: number; count: number }) => Math.round(p.price / p.count);
 
 /** Shelf life of the sealed balls. */

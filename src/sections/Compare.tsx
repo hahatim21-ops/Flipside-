@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { gsap, useGSAP, ScrollTrigger, MQ, type MQConditions } from '../lib/gsap';
 import { deferSetup } from '../lib/deferred';
-import { PACKS, perGlass, rupees } from '../lib/product';
+import { CARTON, PACKS, perGlass, rupees } from '../lib/product';
 
 interface Row {
   brand: string;
@@ -14,14 +14,15 @@ interface Row {
   ours?: boolean;
 }
 
-const six = PACKS[0];
+const six = CARTON;
+const single = PACKS.find((p) => p.id === 'single')!;
 
 /** Indicative Indian retail prices from brand and grocery listings, checked December 2026. */
 const ROWS: Row[] = [
   {
     brand: 'Flipside',
     format: 'Twist-apart ball: Coorg Arabica concentrate + flavour shot',
-    pack: `${six.count} balls · ${rupees(six.price)}`,
+    pack: `${six.count} balls · ${rupees(six.price)} (single ${rupees(single.price)})`,
     glass: perGlass(six),
     effort: 'Twist, pour, stir. 30 seconds',
     ours: true,
@@ -100,15 +101,15 @@ export function Compare() {
   );
 
   return (
-    <section id="compare" className="compare" ref={root} data-bg="#F3E9D8" aria-labelledby="compare-title">
+    <section id="compare" className="compare" ref={root} data-bg="#1B130D" data-tone="dark" aria-labelledby="compare-title">
       <div className="compare__head">
         <p className="eyebrow">09 · How we compare</p>
         <h2 className="display display--md" id="compare-title">
           Café taste. <em className="accent">Kitchen</em> price.
         </h2>
         <p>
-          We sit between a ready-to-drink can and a café order: {rupees(perGlass(six))} a glass, with real Coorg
-          Arabica and the flavour kept separate until you pour, so it never tastes stale or syrupy.
+          We sit between a ready-to-drink can and a café order: {rupees(perGlass(six))} a glass in a carton of six,
+          less than half a café cold coffee, with real Coorg Arabica and the flavour kept separate until you pour, so it never tastes stale or syrupy.
         </p>
       </div>
 

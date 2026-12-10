@@ -74,7 +74,7 @@ export function TwoPlusTwo() {
   );
 
   return (
-    <section id="two" className="two" ref={root} data-bg="#23130C" data-tone="dark" aria-labelledby="two-title">
+    <section id="two" className="two" ref={root} data-bg="#110906" data-tone="dark" aria-labelledby="two-title">
       <p className="eyebrow eyebrow--light">02 · The idea</p>
       <h2 className="two__line" id="two-title">
         Put two and two together.

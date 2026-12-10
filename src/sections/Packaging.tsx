@@ -3,7 +3,7 @@ import { gsap, useGSAP, MQ, type MQConditions } from '../lib/gsap';
 import { deferSetup } from '../lib/deferred';
 import { BallGlyph } from '../components/BallGlyph';
 import { Wordmark } from '../components/Wordmark';
-import { BEST_BEFORE, PACKS, netQty, rupees } from '../lib/product';
+import { BEST_BEFORE, CARTON, netQty, rupees } from '../lib/product';
 import { FLAVOURS } from '../lib/flavours';
 
 const BALLS = [...FLAVOURS.map((f) => f.colour), FLAVOURS[2].colour];
@@ -103,7 +103,7 @@ export function Packaging() {
   );
 
   return (
-    <section id="pack" className="pack" ref={root} data-bg="#3B2418" data-tone="dark" aria-labelledby="pack-title">
+    <section id="pack" className="pack" ref={root} data-bg="#2A1A11" data-tone="dark" aria-labelledby="pack-title">
       <div className="pack__head">
         <p className="eyebrow eyebrow--light">07 · The packaging</p>
         <h2 className="display display--md" id="pack-title">
@@ -143,11 +143,11 @@ export function Packaging() {
             <dl className="carton__legal">
               <div>
                 <dt>Net qty</dt>
-                <dd>{netQty(PACKS[0].count)}</dd>
+                <dd>{netQty(CARTON.count)}</dd>
               </div>
               <div>
                 <dt>MRP (incl. of all taxes)</dt>
-                <dd>{rupees(PACKS[0].price)}</dd>
+                <dd>{rupees(CARTON.price)}</dd>
               </div>
               <div>
                 <dt>FSSAI Lic. No.</dt>

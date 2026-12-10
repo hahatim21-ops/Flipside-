@@ -174,7 +174,7 @@ export function Game() {
   const baseColour = BASES.find((b) => b.id === base)!.colour;
 
   return (
-    <section id="game" className="game" ref={root} data-bg="#E3E9D8" aria-labelledby="game-title">
+    <section id="game" className="game" ref={root} data-bg="#161D13" data-tone="dark" aria-labelledby="game-title">
       <div className="game__head">
         <p className="eyebrow">05 · Make your coffee</p>
         <h2 className="display display--md" id="game-title">

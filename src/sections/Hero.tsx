@@ -66,14 +66,14 @@ export function Hero({ revealed }: { revealed: boolean }) {
   );
 
   return (
-    <section id="hero" className="hero" ref={root} data-bg="#F2F4EC" aria-labelledby="hero-title">
+    <section id="hero" className="hero" ref={root} data-bg="#16110C" data-tone="dark" aria-labelledby="hero-title">
       <div className="hero__shapes" aria-hidden="true">
         <span className="hero__shape hero__shape--a" data-speed="0.8" />
         <span className="hero__shape hero__shape--b" data-speed="1.15" />
         <svg className="hero__shape hero__shape--bean" data-speed="1.3" viewBox="0 0 60 60">
           <g transform="rotate(-30 30 30)">
-            <ellipse cx="30" cy="30" rx="16" ry="24" fill="none" stroke="#6B4226" strokeWidth="1.75" />
-            <path d="M30 8c-6 9 6 15 0 22s6 14 0 22" fill="none" stroke="#6B4226" strokeWidth="1.75" />
+            <ellipse cx="30" cy="30" rx="16" ry="24" fill="none" stroke="#C8A27C" strokeWidth="1.75" />
+            <path d="M30 8c-6 9 6 15 0 22s6 14 0 22" fill="none" stroke="#C8A27C" strokeWidth="1.75" />
           </g>
         </svg>
       </div>

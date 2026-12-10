@@ -28,7 +28,7 @@ export function Cursor() {
         mode = next;
         gsap.to(ring, {
           scale: next === 'drag' ? 2.3 : next === 'hover' ? 1.7 : 1,
-          backgroundColor: next === 'drag' ? 'rgba(35,19,12,0.92)' : 'rgba(35,19,12,0)',
+          backgroundColor: next === 'drag' ? 'rgba(243,233,216,0.95)' : 'rgba(243,233,216,0)',
           duration: 0.35,
           ease: 'power3.out',
           overwrite: 'auto',
