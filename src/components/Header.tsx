@@ -1,5 +1,6 @@
 import { forwardRef } from 'react';
 import { scrollToTarget } from '../lib/gsap';
+import { LogoMark } from './LogoMark';
 import { Wordmark } from './Wordmark';
 import { IconBag } from './Icons';
 
@@ -21,6 +22,7 @@ export const Header = forwardRef<HTMLButtonElement, { count: number }>(function 
     <header className="site-header">
       <div className="site-header__pill">
         <a href="#hero" className="site-header__logo" onClick={(e) => go(e, '#hero')}>
+          <LogoMark />
           <Wordmark />
         </a>
         <nav aria-label="Primary">

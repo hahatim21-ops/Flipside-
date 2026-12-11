@@ -343,6 +343,23 @@ a {
   font-size: 1.55rem;
   text-decoration: none;
   color: var(--cream);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.logo-mark {
+  display: block;
+  width: auto;
+  height: 1.9rem;
+  flex: none;
+}
+.footer__brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.logo-mark--footer {
+  height: 3.6rem;
 }
 .site-header__links {
   display: flex;

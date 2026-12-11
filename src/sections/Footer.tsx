@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { gsap, useGSAP, Observer, scrollToTarget } from '../lib/gsap';
 import { deferSetup } from '../lib/deferred';
 import { BallGlyph } from '../components/BallGlyph';
+import { LogoMark } from '../components/LogoMark';
 import { Wordmark } from '../components/Wordmark';
 
 function Run() {
@@ -62,7 +63,10 @@ export function Footer() {
       </div>
       <div className="footer__grid">
         <div>
-          <Wordmark className="wordmark--footer" />
+          <div className="footer__brand">
+            <LogoMark className="logo-mark--footer" />
+            <Wordmark className="wordmark--footer" />
+          </div>
           <p>Homegrown coffee from Coorg, in a ball that twists in two.</p>
         </div>
         <nav aria-label="Footer">
